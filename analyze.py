@@ -30,7 +30,7 @@ print("\n--- VIEWS PER DAY (TOP 5) ---")
 
 df['published_date'] = pd.to_datetime(df['published_date']) #converts date text to a real date pandas understands
 df['days_since_publish'] = (pd.Timestamp.today() - df['published_date']).dt.days
-df['days_since_publish'] = df['days_since_publish'].apply(lambda x: max(x, 1))
+df['days_since_publish'] = df['days_since_publish'].apply(lambda x: max(x, 1)) # goes through each value and replaces anything less than 1 with 1
 df['views_per_day'] = (df['views'] / df['days_since_publish']).round(0) #views divided by days = daily growth rate
 top_vpd = df.nlargest(5, 'views_per_day')[['title', 'views_per_day', 'days_since_publish']]
 print(top_vpd.to_string())
